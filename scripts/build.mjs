@@ -15,8 +15,8 @@ const template = readFileSync(join(ROOT, 'client.template.js'), 'utf8')
 const siteUrl = process.env.BENCH_SITE_URL ?? 'https://perrylink.github.io/dsh-attention-index/'
 const registryUrl = process.env.BENCH_REGISTRY_URL ?? 'https://raw.githubusercontent.com/PerryLink/dsh-attention-index/main/data/registry.json'
 const client = template
-  .replace('__SNAPSHOT__', JSON.stringify(snapshot))
-  .replace('__SITE_URL__', JSON.stringify(siteUrl))
-  .replace('__REGISTRY_URL__', JSON.stringify(registryUrl))
+  .replace('__SNAPSHOT__', () => JSON.stringify(snapshot))
+  .replace('__SITE_URL__', () => JSON.stringify(siteUrl))
+  .replace('__REGISTRY_URL__', () => JSON.stringify(registryUrl))
 writeFileSync(join(ROOT, 'client.js'), client)
 console.log(`wrote client.js (${client.length} bytes)`)

@@ -4,6 +4,9 @@
   "description": "In-app Community Bench tab for the dsh-score public evidence layer: reads the public registry and shows GOE/unrated evidence. No local scoring.",
   "private": false,
   "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
   "main": "./index.js",
   "exports": {
     ".": "./index.js",

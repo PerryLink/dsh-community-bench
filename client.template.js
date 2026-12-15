@@ -72,18 +72,56 @@ window.__ModuleLoader__.load({
       top: '候选',
     }
 
+    /** Only allow links that point explicitly at github.com over HTTPS. */
+    function safeRepoUrl(value) {
+      if (typeof value !== 'string') return null
+      try {
+        const url = new URL(value)
+        if (url.protocol !== 'https:' || url.hostname !== 'github.com') return null
+        return url.href
+      } catch {
+        return null
+      }
+    }
+
+    function normalizeRow(row) {
+      if (!row || typeof row !== 'object' || Array.isArray(row)) return null
+      return {
+        ...row,
+        name: typeof row.name === 'string' ? row.name : '',
+        author: typeof row.author === 'string' ? row.author : '',
+        repo: safeRepoUrl(row.repo),
+      }
+    }
+
     function normalizeRegistry(input) {
-      if (!input || !Array.isArray(input.surfaces) || input.surfaces.length === 0) {
+      if (!input || typeof input !== 'object' || !Array.isArray(input.surfaces) || input.surfaces.length === 0) {
         throw new Error('registry has no surfaces')
       }
-      const surfaces = input.surfaces.map(surface => ({
-        ...surface,
-        leaderboard: Array.isArray(surface.leaderboard) ? surface.leaderboard : [],
-        top3: Array.isArray(surface.top3)
-          ? surface.top3.filter(row => row?.goe?.positive === true && /^E[3-5]$/.test(row?.evidenceGrade))
-          : [],
-      }))
+      const surfaces = input.surfaces.map(surface => {
+        if (!surface || typeof surface !== 'object' || Array.isArray(surface)) {
+          throw new Error('registry surface is invalid')
+        }
+        const leaderboard = (Array.isArray(surface.leaderboard) ? surface.leaderboard : [])
+          .map(normalizeRow).filter(Boolean)
+        const top3 = (Array.isArray(surface.top3) ? surface.top3 : [])
+          .map(normalizeRow).filter(Boolean)
+          .filter(row => row.goe?.positive === true && /^E[3-5]$/.test(row.evidenceGrade))
+        return { ...surface, leaderboard, top3 }
+      })
       return { ...input, surfaces }
+    }
+
+    /** Keep a malformed bundled snapshot from crashing the whole settings tab. */
+    function safeRegistry(input) {
+      try {
+        return { data: normalizeRegistry(input), error: '' }
+      } catch (failure) {
+        return {
+          data: { surfaces: [], stats: {}, contributors: [], generatedAt: null, schema: '' },
+          error: String(failure instanceof Error ? failure.message : failure),
+        }
+      }
     }
 
     const styles = {
@@ -148,16 +186,19 @@ window.__ModuleLoader__.load({
         h('div', { style: styles.score }, scoreOf(row)),
         h('div', { style: styles.meta }, `GOE ${row.evidenceGrade ?? 'E0'} · ${t('prior')} ${Number(row.prior ?? 0).toFixed(1)} · ${t('bench')} ${row.bench === null || row.bench === undefined ? '—' : Number(row.bench).toFixed(1)}`),
         h('div', { style: styles.meta }, `${t('coverage')} ${formatPct(row.coverage)} · ${t('confidence')} ${formatPct(row.confidence)}`),
-        h('a', { style: styles.link, href: row.repo, target: '_blank', rel: 'noreferrer' }, 'repo ↗'),
+        row.repo === null
+          ? null
+          : h('a', { style: styles.link, href: row.repo, target: '_blank', rel: 'noreferrer' }, 'repo ↗'),
       )
     }
 
     function CommunityBenchTab(props) {
       const t = typeof props.t === 'function' ? props.t : (key) => zh[key] ?? en[key] ?? key
-      const [data, setData] = React.useState(() => normalizeRegistry(SNAPSHOT))
+      const [initial] = React.useState(() => safeRegistry(SNAPSHOT))
+      const [data, setData] = React.useState(initial.data)
       const [status, setStatus] = React.useState('snapshot')
       const [surfaceId, setSurfaceId] = React.useState(() => data.surfaces[0]?.id ?? 'memory')
-      const [error, setError] = React.useState('')
+      const [error, setError] = React.useState(initial.error)
       const [busy, setBusy] = React.useState(false)
 
       const refresh = React.useCallback(async () => {
