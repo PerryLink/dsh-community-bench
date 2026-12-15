@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.7] - 2026-12-15
+
+### Fixed
+
+- Maintenance metadata refresh: version bump and README/changelog alignment; no runtime behavior change.
+
 ## 0.2.6 — 2026-10-31
 
 - Docs: mark the package FROZEN in maintenance mode; no code change.
