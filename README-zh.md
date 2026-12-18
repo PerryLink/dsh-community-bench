@@ -11,6 +11,8 @@
 
 *读取所有人看到的同一份公共 registry。不在本地算分，不上报 telemetry，不卖排名。*
 
+最后核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
+
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 > 🧊 **2026-10-31 起冻结，维护模式。** 不再新增评分/排名功能；包仍可安装。

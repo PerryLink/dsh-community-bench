@@ -11,6 +11,8 @@
 
 *Lê o mesmo registro público que todo mundo vê. Sem pontuação local, sem telemetria, sem ranking pago.*
 
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 > 🧊 **CONGELADO — 2026-10-31. Modo de manutenção.** Sem novos recursos de pontuação ou ranking; o pacote continua instalável.
