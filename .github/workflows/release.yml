@@ -17,13 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
+      - name: Upgrade npm for trusted publishing
+        run: |
+          npm install -g npm@^11.15.0
+          echo "npm: $(npm --version)"
       - name: Publish with OIDC trusted publishing
         id: oidc
-        continue-on-error: true
         run: npm publish --provenance --access public
-      - name: Publish with NPM_TOKEN fallback
-        if: steps.oidc.outcome == 'failure'
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
