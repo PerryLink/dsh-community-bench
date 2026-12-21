@@ -1,3 +1,5 @@
+> **状态：归档计划（Archive）** — 评测基准已收口至 dsh-eval-pack / dsh-research-bench，本仓仅保留历史只读快照。
+
 <div align="center">
 
 <picture>
