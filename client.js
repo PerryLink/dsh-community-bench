@@ -289,13 +289,13 @@ window.__ModuleLoader__.load({
     function apply(ctx) {
       ctx.effect(() => ctx.locale.register(NS, { en, zh }), 'dsh-community-bench: dictionaries')
       const t = ctx.locale.bind(NS)
-      ctx.effect(() => ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
-        name: 'settings.plugins.tab',
+      ctx.effect(() => ctx.slots.inject('settings.section', () => ctx.slots.register({
+        name: 'settings.section',
         id: 'community-bench',
         order: 40,
         label: () => t('tab'),
         locale: NS,
-      }, CommunityBenchTab)), 'dsh-community-bench: settings tab')
+      }, CommunityBenchTab)), 'dsh-community-bench: settings section')
     }
 
     return { name: 'dsh-community-bench', inject: ['slots', 'locale'], NS, apply }
