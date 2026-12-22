@@ -39,6 +39,10 @@ dsh plugin --profile web add dsh-community-bench
 
 > **Estado: consumidor de referencia / modo de mantenimiento.** Sin nuevas funciones de puntuación ni de ranking. La capa de evidencia pública es `dsh-score-index` (actualmente `dsh-attention-index`; el cambio de nombre del repo está pendiente).
 
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **4,929** (2026-10-18 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-10-18:2026-12-21/dsh-community-bench); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Qué muestra
 
 - GOE (`E0`–`E5`) por superficie. En la instantánea actual: 41 filas son `E0 / unrated`, 1 fila es `E2 / provisional` (un pilot nulo); ninguna fila positive measured.

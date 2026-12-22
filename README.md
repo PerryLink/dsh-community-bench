@@ -43,6 +43,10 @@ dsh plugin --profile <name> add dsh-community-bench
 > features. The public evidence layer is `dsh-score-index` (currently
 > `dsh-attention-index`; repo rename pending).
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**4,929**（2026-10-18 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-10-18:2026-12-21/dsh-community-bench)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## What it shows
 
 - GOE (`E0`–`E5`) per surface. At the current snapshot: 41 rows are `E0 / unrated`, 1 row is `E2 / provisional` (a null pilot); no positive measured row.

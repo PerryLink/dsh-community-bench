@@ -39,6 +39,10 @@ dsh plugin --profile web add dsh-community-bench
 
 > **स्थिति: संदर्भ कंज़्यूमर / मेंटेनेंस मोड।** कोई नया स्कोरिंग या रैंकिंग फ़ीचर नहीं। सार्वजनिक एविडेंस लेयर `dsh-score-index` है (फ़िलहाल `dsh-attention-index`; repo का नाम बदलना बाकी है)।
 
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **4,929** (2026-10-18 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-10-18:2026-12-21/dsh-community-bench); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
+
 ## यह क्या दिखाता है
 
 - प्रति सरफ़ेस GOE (`E0`–`E5`)। मौजूदा स्नैपशॉट में: 41 पंक्तियाँ `E0 / unrated` हैं, 1 पंक्ति `E2 / provisional` है (एक null pilot); कोई positive measured पंक्ति नहीं।

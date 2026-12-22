@@ -40,6 +40,10 @@ dsh plugin --profile web add dsh-community-bench
 > **状态：参考消费者 / 维护模式。** 不再新增评分或排名功能。公共证据层是
 > `dsh-score-index`（当前为 `dsh-attention-index`；repo 改名待执行）。
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**4,929**（2026-10-18 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-10-18:2026-12-21/dsh-community-bench)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 展示什么
 
 - 每个能力面的 GOE（`E0`–`E5`）。当前快照：41 行是 `E0 / unrated`，1 行是 `E2 / provisional`（零效应 pilot）；没有 positive measured 行。
