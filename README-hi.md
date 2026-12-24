@@ -11,7 +11,7 @@
 
 *वही सार्वजनिक रजिस्ट्री पढ़ता है जो सब देखते हैं। कोई स्थानीय स्कोरिंग नहीं, कोई टेलीमेट्री नहीं, कोई पेड रैंक नहीं।*
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

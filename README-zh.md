@@ -11,7 +11,7 @@
 
 *读取所有人看到的同一份公共 registry。不在本地算分，不上报 telemetry，不卖排名。*
 
-最后核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
+最后核验：DeepSeek Harness `dsh-v0.4.0-alpha.1`（2026-12-24）。
 
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

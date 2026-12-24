@@ -13,7 +13,7 @@
 
 *Reads the same public registry everyone sees. No local scoring, no telemetry, no paid rank.*
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Last verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
